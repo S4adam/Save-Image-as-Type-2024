@@ -21,6 +21,7 @@
         --accent-dim: #7aad3a;
         --accent-glow: rgba(181, 240, 105, 0.12);
         --danger: #ff5f5f;
+        --warning: #f5c26b;
         --border: rgba(255, 255, 255, 0.07);
         --border-focus: rgba(181, 240, 105, 0.5);
         --radius-sm: 6px;
@@ -49,7 +50,11 @@
         min-height: 100vh;
         display: flex;
         justify-content: center;
-        padding: 20px 12px;
+        padding: 12px;
+      }
+      /* Hidden until the settings are loaded, so nothing jumps */
+      body.loading .card {
+        visibility: hidden;
       }
       /* ─── Card ──────────────────────────────────────────────────────── */
       .card {
@@ -58,64 +63,46 @@
         border-radius: var(--radius-lg);
         width: 100%;
         max-width: 480px;
-        padding: 20px;
+        padding: 16px;
         box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
       }
       /* ─── Header ────────────────────────────────────────────────────── */
       .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 28px;
-        gap: 12px;
+        position: relative;
+        text-align: center;
+        margin-bottom: 12px;
+        padding: 0 36px;
       }
-      .header-title {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-      }
-      .header-title h1 {
-        font-size: 1.25rem;
+      .header h1 {
+        font-size: 1.1rem;
         font-weight: 700;
         letter-spacing: -0.01em;
         color: var(--text-primary);
       }
-      .header-subtitle {
-        font-size: 0.72rem;
+      .header-version {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.68rem;
         font-family: var(--font-mono);
         color: var(--text-muted);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-      }
-      @media (max-width: 400px) {
-        .header {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-        .btn-reset {
-          width: 100%;
-          justify-content: center;
-        }
       }
       /* ─── Reset Button ──────────────────────────────────────────────── */
       .btn-reset {
+        position: absolute;
+        top: 0;
+        right: 0;
         display: flex;
         align-items: center;
-        gap: 6px;
-        padding: 7px 12px;
+        padding: 7px;
         background: transparent;
         border: 1px solid var(--border);
         border-radius: var(--radius-sm);
         color: var(--text-secondary);
-        font-family: var(--font-ui);
-        font-size: 0.75rem;
-        font-weight: 600;
         cursor: pointer;
         transition:
           color var(--transition),
           border-color var(--transition),
           background var(--transition);
-        white-space: nowrap;
       }
       .btn-reset:hover {
         color: var(--text-primary);
@@ -129,6 +116,47 @@
       .btn-reset:hover svg {
         transform: rotate(360deg);
       }
+      /* ─── Error Banner ──────────────────────────────────────────────── */
+      .error-banner {
+        position: relative;
+        background: rgba(255, 95, 95, 0.08);
+        border: 1px solid rgba(255, 95, 95, 0.25);
+        border-left: 3px solid var(--danger);
+        border-radius: var(--radius-sm);
+        padding: 8px 32px 8px 12px;
+        margin-bottom: 12px;
+        font-size: 0.75rem;
+        line-height: 1.45;
+        color: var(--text-primary);
+      }
+      .error-banner strong {
+        color: var(--danger);
+      }
+      .error-source {
+        display: block;
+        margin-top: 2px;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .btn-dismiss {
+        position: absolute;
+        top: 4px;
+        right: 6px;
+        padding: 2px 6px;
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .btn-dismiss:hover {
+        color: var(--text-primary);
+      }
       /* ─── Intro Box ─────────────────────────────────────────────────── */
       .intro-box {
         position: relative;
@@ -136,35 +164,32 @@
         border: 1px solid var(--border);
         border-left: 3px solid var(--accent-dim);
         border-radius: var(--radius-sm);
-        padding: 14px 16px;
-        margin-bottom: 20px;
+        padding: 10px 36px 10px 14px;
+        margin-bottom: 12px;
         font-size: 0.8rem;
         line-height: 1.5;
-        transition:
-          padding 0.3s ease,
-          max-height 0.3s ease,
-          opacity 0.3s ease;
-        overflow: hidden;
         color: var(--text-secondary);
       }
-      .intro-box.collapsed {
-        max-height: 50px;
-        padding-bottom: 14px;
-      }
       .intro-box.collapsed span {
-        opacity: 0;
-        pointer-events: none;
+        display: none;
       }
       .intro-box strong {
         color: var(--text-primary);
         display: block;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
         font-size: 0.85rem;
+      }
+      .intro-box.collapsed strong {
+        margin-bottom: 0;
+      }
+      .intro-box a {
+        color: var(--accent);
+        text-underline-offset: 2px;
       }
       .btn-collapse {
         position: absolute;
-        right: 12px;
-        top: 12px;
+        right: 10px;
+        top: 10px;
         background: transparent;
         border: none;
         color: var(--text-muted);
@@ -179,8 +204,8 @@
         background: var(--bg-section);
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
-        padding: 18px;
-        margin-bottom: 12px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
       }
       .section-label {
         font-size: 0.65rem;
@@ -194,8 +219,8 @@
       /* ─── Format Chips Grid ─────────────────────────────────────────── */
       .format-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-        gap: 8px;
+        grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+        gap: 6px;
       }
       .format-chip input[type="checkbox"] {
         position: absolute;
@@ -204,15 +229,16 @@
         height: 0;
       }
       .format-chip label {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 12px 8px;
+        display: block;
+        padding: 8px 4px;
         background: var(--bg-input);
         border: 1px solid var(--border);
         border-radius: var(--radius-sm);
+        font-size: 0.75rem;
+        font-family: var(--font-mono);
+        font-weight: 500;
+        text-align: center;
+        color: var(--text-secondary);
         cursor: pointer;
         transition:
           border-color var(--transition),
@@ -229,41 +255,14 @@
         background: rgba(181, 240, 105, 0.06);
         color: var(--accent);
       }
-      .format-chip .chip-icon {
-        width: 28px;
-        height: 28px;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.6rem;
-        font-family: var(--font-mono);
-        font-weight: 500;
-        letter-spacing: 0.03em;
-        background: rgba(255, 255, 255, 0.06);
-        color: var(--text-secondary);
-        transition:
-          background var(--transition),
-          color var(--transition);
-      }
-      .format-chip input:checked + label .chip-icon {
-        background: rgba(181, 240, 105, 0.15);
-        color: var(--accent);
-      }
-      .format-chip .chip-name {
-        font-size: 0.72rem;
-        font-family: var(--font-mono);
-        font-weight: 500;
-        color: var(--text-secondary);
-        transition: color var(--transition);
-      }
-      .format-chip input:checked + label .chip-name {
-        color: var(--accent);
+      .format-chip input:focus-visible + label {
+        outline: 2px solid var(--border-focus);
+        outline-offset: 2px;
       }
       /* ─── Toggle Row & Group ────────────────────────────────────────── */
       .toggle-row,
       .toggle-group {
-        padding: 12px 0;
+        padding: 10px 0;
         border-bottom: 1px solid var(--border);
       }
       .toggle-row {
@@ -272,7 +271,9 @@
         gap: 12px;
       }
       .toggle-row:first-child,
-      .toggle-group:first-child {
+      .toggle-group:first-child,
+      .section-label + .toggle-row,
+      .section-label + .toggle-group {
         padding-top: 0;
       }
       .toggle-row:last-child,
@@ -300,6 +301,34 @@
         color: var(--text-secondary);
         margin-top: 2px;
         line-height: 1.4;
+      }
+      /* Negative margin keeps the content where the other rows have it */
+      .toggle-row.highlight,
+      .section-label + .toggle-row.highlight {
+        position: relative;
+        margin: -11px -11px 0;
+        padding: 10px;
+        background: var(--accent-glow);
+        border: 1px solid var(--accent-dim);
+        border-radius: var(--radius-md);
+      }
+      /* Sits on the top border of the box */
+      .badge {
+        position: absolute;
+        top: -8px;
+        right: 10px;
+        /* Capitals only, so the text looks low without extra bottom padding */
+        padding: 0 5px 1px;
+        line-height: 1.2;
+        background: var(--bg-section);
+        white-space: nowrap;
+        font-size: 0.62rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--warning);
+        border: 1px solid var(--warning);
+        border-radius: var(--radius-sm);
       }
       /* ─── Toggle Switch ─────────────────────────────────────────────── */
       .switch {
@@ -395,6 +424,18 @@
       input[type="range"]::-webkit-slider-thumb:hover {
         box-shadow: 0 0 0 4px rgba(181, 240, 105, 0.2);
       }
+      input[type="range"]::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border: none;
+        border-radius: 50%;
+        background: var(--accent);
+        cursor: pointer;
+        transition: box-shadow var(--transition);
+      }
+      input[type="range"]::-moz-range-thumb:hover {
+        box-shadow: 0 0 0 4px rgba(181, 240, 105, 0.2);
+      }
       .slider-value {
         font-size: 0.75rem;
         font-family: var(--font-mono);
@@ -404,6 +445,11 @@
         text-align: right;
       }
       /* ─── Text Fields (Prefix & Subfolder) ──────────────────────────── */
+      .title-with-help {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
       .field-header {
         display: flex;
         align-items: center;
@@ -481,6 +527,9 @@
         border: 5px solid transparent;
         border-top-color: rgba(255, 255, 255, 0.12);
       }
+      .tooltip-bubble.wide {
+        width: 290px;
+      }
       .tooltip-bubble .tooltip-example {
         display: block;
         margin-top: 5px;
@@ -518,10 +567,17 @@
         font-family: var(--font-mono);
         color: var(--text-muted);
       }
+      .input-hint.warning {
+        margin-top: 8px;
+        color: var(--warning);
+      }
+      .field-separator + .toggle-group {
+        padding-top: 0;
+      }
       /* ─── Footer ────────────────────────────────────────────────────── */
       .footer {
-        margin-top: 20px;
-        padding: 20px 0;
+        margin-top: 4px;
+        padding: 10px 0;
         border-top: 1px solid var(--border);
         display: flex;
         justify-content: center;
@@ -560,7 +616,7 @@
       /* ─── Save Button ───────────────────────────────────────────────── */
       .btn-save {
         width: 100%;
-        padding: 11px 24px;
+        padding: 9px 24px;
         background: var(--accent);
         border: none;
         border-radius: var(--radius-sm);
@@ -590,7 +646,7 @@
         cursor: not-allowed;
         background: var(--text-secondary);
       }
-      /* ─── Status Message ─────────────────────────────────────────────── */
+      /* ─── Status Message ────────────────────────────────────────────── */
       .status {
         position: absolute;
         top: 0;
@@ -617,32 +673,55 @@
         color: var(--danger);
         border-color: rgba(255, 95, 95, 0.3);
       }
-      /* ─── GitHub link ────────────────────────────────────────────────── */
-      .github-link {
-        margin-top: 18px;
+      /* ─── Footer links ──────────────────────────────────────────────── */
+      .footer-links {
+        margin-top: 6px;
         text-align: center;
+        font-size: 0.78rem;
+        color: var(--text-secondary);
       }
-      .github-link a {
-        color: var(--text-muted);
+      .footer-links a {
+        color: inherit;
         text-decoration: none;
-        font-size: 0.72rem;
-        font-family: var(--font-mono);
+      }
+      .footer-links svg {
+        width: 1.25em;
+        height: 1.25em;
+        margin-right: 4px;
+        /* Lines the icon up with the text */
+        vertical-align: -0.28em;
+      }
+      .footer-links .link-accent {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
         transition: color var(--transition);
       }
-      .github-link a:hover {
-        color: var(--text-secondary);
+      .footer-links a:hover .link-accent,
+      .footer-links a.link-accent:hover {
+        color: #c8ff70;
+      }
+      .footer-dot {
+        margin: 0 8px;
+        color: var(--text-muted);
       }
     </style>
   </head>
-  <body>
+  <body class="loading">
     <div class="card">
       <!-- Header -->
       <div class="header">
-        <div class="header-title">
-          <h1 data-i18n="openOpt">Options</h1>
-          <span class="header-subtitle">Save Image as Type v2</span>
-        </div>
-        <button class="btn-reset" id="btn-reset" type="button">
+        <h1 data-i18n="extName">Save Image as Type v2</h1>
+        <span class="header-version" id="header-version"></span>
+        <button
+          class="btn-reset"
+          id="btn-reset"
+          type="button"
+          title="Reset to defaults"
+          aria-label="Reset to defaults"
+          data-i18n-title="optResetDefaults"
+          data-i18n-aria-label="optResetDefaults"
+        >
           <svg
             width="12"
             height="12"
@@ -665,14 +744,37 @@
               stroke-linejoin="round"
             />
           </svg>
-          <span data-i18n="optResetDefaults">Reset to defaults</span>
+        </button>
+      </div>
+
+      <div class="error-banner" id="error-banner" role="alert" hidden>
+        <strong data-i18n="optLastError">Last save failed</strong>
+        <span id="error-time"></span>
+        <div id="error-message"></div>
+        <span class="error-source" id="error-source"></span>
+        <button
+          type="button"
+          class="btn-dismiss"
+          id="btn-dismiss-error"
+          aria-label="Dismiss"
+          title="Dismiss"
+          data-i18n-aria-label="optDismiss"
+          data-i18n-title="optDismiss"
+        >
+          ×
         </button>
       </div>
 
       <div class="intro-box" id="intro-box">
         <strong data-i18n="optIntroTitle">Save Image as Type v2</strong>
-        <span data-i18n="optIntroDesc"> </span>
-        <button class="btn-collapse" id="btn-collapse" aria-label="Toggle">
+        <span id="intro-desc"></span>
+        <button
+          class="btn-collapse"
+          id="btn-collapse"
+          type="button"
+          aria-label="Show or hide"
+          data-i18n-aria-label="optToggleIntro"
+        >
           <svg
             width="16"
             height="16"
@@ -697,6 +799,23 @@
         <!-- Section: Behaviour Toggles -->
         <div class="section">
           <p class="section-label" data-i18n="optBehaviour">Behaviour</p>
+          <div class="toggle-row highlight">
+            <span class="badge" data-i18n="optExperimental">Experimental</span>
+            <div class="toggle-text">
+              <div class="toggle-title" data-i18n="optMenuEverywhere">
+                Show "Save as" everywhere
+              </div>
+              <div class="toggle-desc" data-i18n="optMenuEverywhereDesc">
+                Lets you save images the browser normally can't, e.g. ones
+                covered by something else, like on Instagram. Sometimes it might
+                save a different image, or none at all.
+              </div>
+            </div>
+            <label class="switch" data-i18n-aria-label="optMenuEverywhere">
+              <input type="checkbox" id="menu-everywhere" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
           <div class="toggle-row">
             <div class="toggle-text">
               <div class="toggle-title" data-i18n="optDownloadInstantly">
@@ -711,43 +830,25 @@
               <span class="switch-track"></span>
             </label>
           </div>
-          <div class="toggle-group">
-            <div class="toggle-row">
-              <div class="toggle-text">
-                <div class="toggle-title" data-i18n="optEnableMaxLength">
-                  Limit filename length
-                </div>
-                <div class="toggle-desc" data-i18n="optEnableMaxLengthDesc">
-                  Truncate filenames to a maximum number of characters.
-                </div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <div class="toggle-title" data-i18n="optBmpTransparency">
+                Keep transparency in BMP
               </div>
-              <label class="switch" data-i18n-aria-label="optEnableMaxLength">
-                <input type="checkbox" id="enable-max-length" />
-                <span class="switch-track"></span>
-              </label>
+              <div class="toggle-desc" data-i18n="optBmpTransparencyDesc">
+                Saves 32-bit BMPs with an alpha channel. Older programs may not
+                open them; when off, transparent areas become white.
+              </div>
             </div>
-            <div
-              class="sub-section disabled"
-              id="max-length-container"
-              aria-hidden="true"
-            >
-              <span class="sub-section-label" data-i18n="optMaxLengthValue"
-                >Max length:</span
-              >
-              <input
-                type="range"
-                id="max-length"
-                min="1"
-                max="255"
-                value="255"
-              />
-              <span class="slider-value" id="max-length-display">255</span>
-            </div>
+            <label class="switch" data-i18n-aria-label="optBmpTransparency">
+              <input type="checkbox" id="bmp-transparency" />
+              <span class="switch-track"></span>
+            </label>
           </div>
           <div class="toggle-group">
             <div class="toggle-row">
               <div class="toggle-text">
-                <div style="display: flex; align-items: center; gap: 6px">
+                <div class="title-with-help">
                   <div class="toggle-title" data-i18n="optMaxAnimationSize">
                     Max animation size
                   </div>
@@ -784,13 +885,49 @@
               <input
                 type="range"
                 id="max-animation-size"
-                min="10"
-                max="1000"
+                min="16"
+                max="1024"
+                step="16"
                 value="512"
               />
               <span class="slider-value" id="max-animation-size-display"
                 >512</span
               >
+            </div>
+          </div>
+          <div class="toggle-group">
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <div class="title-with-help">
+                  <div class="toggle-title" data-i18n="optQuality">
+                    JPG / WebP quality
+                  </div>
+                  <div class="tooltip-wrap">
+                    <span
+                      class="tooltip-icon"
+                      role="img"
+                      data-i18n-aria-label="optTooltipHelpQuality"
+                      >?</span
+                    >
+                    <div
+                      class="tooltip-bubble wide"
+                      role="tooltip"
+                      data-i18n="optTooltipQualityText"
+                    ></div>
+                  </div>
+                </div>
+                <div class="toggle-desc" data-i18n="optQualityDesc">
+                  Used only when converting. Images already in the chosen
+                  format are saved unchanged.
+                </div>
+              </div>
+            </div>
+            <div class="sub-section" id="quality-container">
+              <span class="sub-section-label" data-i18n="optQualityValue"
+                >Quality:</span
+              >
+              <input type="range" id="quality" min="50" max="100" value="92" />
+              <span class="slider-value" id="quality-display">92</span>
             </div>
           </div>
         </div>
@@ -806,7 +943,13 @@
               >Filename prefix</label
             >
             <div class="tooltip-wrap">
-              <span class="tooltip-icon" role="img" aria-label="Help">?</span>
+              <span
+                class="tooltip-icon"
+                role="img"
+                aria-label="Help"
+                data-i18n-aria-label="optFilenamePrefixTooltipHelp"
+                >?</span
+              >
               <div class="tooltip-bubble" role="tooltip">
                 <span data-i18n="optFilenamePrefixTooltip"
                   >Prepended to every saved filename.</span
@@ -823,6 +966,7 @@
             type="text"
             id="default-filename"
             class="text-input"
+            maxlength="64"
             placeholder="e.g. photo"
             data-i18n-placeholder="optFilenamePrefixPlaceholder"
             autocomplete="off"
@@ -860,18 +1004,59 @@
             type="text"
             id="subfolder"
             class="text-input"
+            maxlength="128"
             placeholder="e.g. my-photos/2024"
             data-i18n-placeholder="optSubfolderPlaceholder"
             autocomplete="off"
             spellcheck="false"
           />
-          <!--
-            This hint is intentionally left without data-i18n: options.js updates
-                  it dynamically as the user types, showing the live resolved path.
-            -->
+          <!-- Filled in by options.js -->
           <p class="input-hint" id="subfolder-hint">
             Result: ./&lt;filename&gt;.ext
           </p>
+          <hr class="field-separator" />
+          <div class="toggle-group">
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <div class="toggle-title" data-i18n="optEnableMaxLength">
+                  Limit filename length
+                </div>
+                <div class="toggle-desc" data-i18n="optEnableMaxLengthDesc">
+                  Truncate filenames to a maximum number of characters.
+                </div>
+              </div>
+              <label class="switch" data-i18n-aria-label="optEnableMaxLength">
+                <input type="checkbox" id="enable-max-length" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+            <div
+              class="sub-section disabled"
+              id="max-length-container"
+              aria-hidden="true"
+            >
+              <span class="sub-section-label" data-i18n="optMaxLengthValue"
+                >Max length:</span
+              >
+              <input
+                type="range"
+                id="max-length"
+                min="10"
+                max="255"
+                value="255"
+              />
+              <span class="slider-value" id="max-length-display">255</span>
+            </div>
+            <p
+              class="input-hint warning"
+              id="length-warning"
+              data-i18n="optLengthWarning"
+              hidden
+            >
+              The prefix fills the whole length limit, so the original
+              filename will be cut off completely.
+            </p>
+          </div>
         </div>
         <!-- Footer -->
         <div class="footer">
@@ -881,8 +1066,10 @@
               class="btn-revert"
               id="btn-revert"
               disabled
-              aria-label="Revert changes"
+              aria-label="Revert to last saved"
               title="Revert to last saved"
+              data-i18n-aria-label="optRevert"
+              data-i18n-title="optRevert"
             >
               <svg
                 width="18"
@@ -913,15 +1100,29 @@
           >
         </div>
       </form>
-      <div class="github-link">
+      <div class="footer-links">
         <a
           href="https://github.com/S4adam/Save-Image-as-Type-2024"
           target="_blank"
           rel="noopener noreferrer"
-          data-i18n="optViewGithub"
         >
-          View this fork on GitHub ↗
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+            />
+          </svg>
+          <span data-i18n="optViewGithub">View this fork on</span>
+          <span class="link-accent">GitHub</span>
         </a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a
+          class="link-accent"
+          href="https://github.com/S4adam/Save-Image-as-Type-2024/issues/new"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="optReportIssue"
+          >Report an issue</a
+        >
       </div>
     </div>
     <script type="module" src="options.js"></script>

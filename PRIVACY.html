@@ -90,18 +90,20 @@
 
     <h2>Overview</h2>
     <p>
-      "Save Image as Type v2" is a Chrome extension that allows users to convert
-      and download images from web pages in various formats (PNG, JPG, WEBP,
-      GIF, BMP). Your privacy is important. This policy explains what data the
-      extension accesses and how it is handled.
+      "Save Image as Type v2" is an extension for Chrome (and other Chromium-based browsers) and Firefox, 
+      that allows users to convert and download images from web pages in 
+      various formats (PNG, JPG, WEBP, GIF, BMP). Your privacy is important. 
+      The extension operates entirely on your device, without collecting or sending your data anywhere. 
+      This policy explains what data the extension accesses and how it is handled.
     </p>
 
     <h2>Data Collection</h2>
     <p>
       This extension does not collect, store, transmit, or share personal data.
-      The extension does not use analytics, tracking, cookies, or remote
-      third-party services. There are no user accounts, no sign-ins, and no
-      external servers involved. Everything runs locally on your machine.
+      The extension does not use analytics, tracking, or remote third-party
+      services, and sets no cookies of its own. There are no user accounts, no
+      sign-ins, and no external servers involved. Everything runs locally on
+      your machine.
     </p>
 
     <h2>What the Extension Accesses</h2>
@@ -116,8 +118,18 @@
       </li>
       <li>
         <strong>Image URLs:</strong> To fetch image data for format conversion.
-        URLs are processed locally and are never transmitted outside your
-        browser.
+        The image is requested from the site that hosts it, the same way the
+        page itself loads it, including that site's cookies so images behind a
+        login can be saved. URLs are processed locally and are never sent
+        anywhere else.
+      </li>
+      <li>
+        <strong>The image you right-clicked:</strong> On some sites the
+        browser can't tell which image you right-clicked, for example when the
+        image is covered by an invisible layer (like on Instagram), or is a
+        video, SVG or canvas. A small part of the extension runs in the page to
+        find that image when you pick a "Save as" option. It does nothing else,
+        and nothing it sees leaves your browser.
       </li>
     </ul>
 
@@ -125,8 +137,8 @@
     <ul>
       <li>
         Host permissions (<code>&lt;all_urls&gt;</code>): Required to bypass
-        strict CORS restrictions. This allows the extension to read pixel data
-        from images hosted on cross-origin servers.
+        strict CORS restrictions, so the extension can read images hosted on
+        other servers, and to find the right-clicked image as described above.
       </li>
       <li>
         <code>contextMenus</code>: To add the format options to your right-click
@@ -137,13 +149,19 @@
         route them to your preferred sub-folders.
       </li>
       <li>
+        <code>scripting</code> (Chromium-based browsers): So the extension also works in
+        tabs that were already open when it was installed or updated, without
+        having to reload them.
+      </li>
+      <li>
         <code>storage</code>: To save your preferences configured on the Options
         page.
       </li>
       <li>
-        <code>offscreen</code>: To process memory-intensive tasks (like
-        converting animated WebP/APNG files into GIFs) in the background without
-        freezing your active tab.
+        <code>offscreen</code> (Chromium-based browsers): To process memory-intensive tasks
+        (like converting animated WebP/APNG files into GIFs) in the background
+        without freezing your active tab. Firefox does this in the extension's
+        background page instead.
       </li>
     </ul>
 
@@ -158,9 +176,15 @@
 
     <h2>Data Storage</h2>
     <p>
-      The extension only uses <code>chrome.storage.local</code> to remember your
-      extension settings (such as file naming rules and toggle states from the
-      Options page). This data never leaves your device.
+      Your settings from the Options page (such as file naming rules and
+      toggle states) are kept in <code>storage.sync</code>. If you are signed in
+      to your browser with sync turned on, your browser syncs them between your
+      devices; otherwise they stay on this device. The extension also keeps,
+      only on this device, whether the introduction box is collapsed and when
+      the extension was last installed or updated (<code>storage.local</code>),
+      and the most recent error message until the browser is closed
+      (<code>storage.session</code>). None of this is sent to the developer or
+      anyone else.
     </p>
 
     <h2>Children's Privacy</h2>
@@ -187,6 +211,6 @@
       >.
     </p>
 
-    <div class="last-updated">Last updated: March 26, 2026</div>
+    <div class="last-updated">Last updated: November 29, 2026</div>
   </body>
 </html>

@@ -26,18 +26,140 @@
     "message": "Opciones",
     "description": "Context menu item that opens the extension options page. Also used as the options page heading."
   },
-
-  "errorIsNotImage": {
-    "message": "No es una imagen",
-    "description": "Error shown when the user right-clicks something that is not an image."
-  },
   "errorOnSaving": {
-    "message": "Se produjo un error al guardar la imagen",
-    "description": "Error shown when chrome.downloads.download fails to start the download."
+    "message": "La descarga ha fallado ($CODE$).",
+    "description": "Shown when the browser could not save the file. $CODE$ is the browser's error code, e.g. FILE_FAILED.",
+    "placeholders": {
+      "code": {
+        "content": "$1",
+        "example": "FILE_FAILED"
+      }
+    }
+  },
+  "errorNoImageFound": {
+    "message": "No se encontró ninguna imagen donde hiciste clic derecho. Si la página estaba abierta antes de instalar o actualizar la extensión, recárgala e inténtalo de nuevo.",
+    "description": "Shown when a Save as item was chosen but there is no image under the cursor."
+  },
+  "errorReloadPage": {
+    "message": "Esta imagen la creó la propia página. Recarga la página e inténtalo de nuevo.",
+    "description": "Shown for page-generated (blob:) images when the page has to be reloaded first."
+  },
+  "errorCanvasTainted": {
+    "message": "Este lienzo o vídeo muestra contenido de otro sitio, así que el navegador no permite que las extensiones lo lean.",
+    "description": "Shown when saving a canvas or video frame the browser refuses to read."
+  },
+  "errorCanvasEmpty": {
+    "message": "Este lienzo aparece vacío al leerlo. Probablemente se dibuja con WebGL, que las extensiones no pueden leer.",
+    "description": "Shown when the canvas under the cursor reads back fully transparent."
+  },
+  "errorHttp": {
+    "message": "El servidor rechazó la imagen (HTTP $STATUS$). Algunos sitios solo sirven imágenes a sus propias páginas.",
+    "description": "Shown when the image server answers with an error status.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "errorFetchFailed": {
+    "message": "No se pudo descargar la imagen. Comprueba la conexión; también puede que el sitio bloquee las solicitudes de extensiones.",
+    "description": "Shown when the image request fails without a response."
+  },
+  "errorFetchTimeout": {
+    "message": "El servidor no respondió en $SECONDS$ segundos.",
+    "description": "Shown when the image server does not answer in time.",
+    "placeholders": {
+      "seconds": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "errorEmptyResponse": {
+    "message": "El servidor envió un archivo vacío.",
+    "description": "Shown when the image download is empty."
+  },
+  "errorTooLargeFile": {
+    "message": "La imagen es demasiado grande para convertirla ($SIZE$ MB, el límite es $MAX$ MB). Guardarla en su formato original sigue funcionando.",
+    "description": "Shown when a file is too large to convert.",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "80"
+      },
+      "max": {
+        "content": "$2",
+        "example": "50"
+      }
+    }
+  },
+  "errorTooManyPixels": {
+    "message": "La imagen es demasiado grande para convertirla ($SIZE$ píxeles).",
+    "description": "Shown when the image dimensions exceed what a canvas can hold.",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "20000 x 20000"
+      }
+    }
+  },
+  "errorNotAnImage": {
+    "message": "No es una imagen que el navegador pueda abrir.",
+    "description": "Shown when the downloaded file cannot be decoded as an image."
+  },
+  "errorNoSize": {
+    "message": "Esta imagen no tiene tamaño (un SVG sin ancho ni alto), así que no se puede convertir.",
+    "description": "Shown when an image reports a width or height of 0."
+  },
+  "errorEncodeUnsupported": {
+    "message": "Este navegador no puede guardar imágenes como $FORMAT$.",
+    "description": "Shown when the browser cannot encode the chosen format.",
+    "placeholders": {
+      "format": {
+        "content": "$1",
+        "example": "WebP"
+      }
+    }
+  },
+  "errorEncodeFailed": {
+    "message": "El navegador no pudo codificar la imagen.",
+    "description": "Shown when encoding returns no data."
+  },
+  "errorAnimationTooLarge": {
+    "message": "Esta animación es demasiado grande para convertirla (unos $SIZE$ MB). Puedes aumentar el límite en las opciones.",
+    "description": "Shown when a GIF conversion would exceed the memory limit set in the options.",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "900"
+      }
+    }
+  },
+  "errorTimedOut": {
+    "message": "La conversión dejó de avanzar y se canceló.",
+    "description": "Shown when a conversion reports no progress for two minutes."
+  },
+  "errorConverterCrashed": {
+    "message": "El conversor se detuvo inesperadamente, probablemente por falta de memoria.",
+    "description": "Shown when the conversion process closes or crashes."
+  },
+  "errorGifLibrary": {
+    "message": "No se pudo cargar el codificador GIF.",
+    "description": "Shown when the bundled GIF library is missing."
   },
   "errorNoFormats": {
     "message": "Por favor, selecciona al menos un formato.",
     "description": "Validation error shown on the options page when the user tries to save with no image formats selected."
+  },
+
+  "optLastError": {
+    "message": "Último guardado fallido",
+    "description": "Heading of the banner at the top of the options page/popup that shows the most recent error. Followed by the time."
+  },
+  "optDismiss": {
+    "message": "Cerrar",
+    "description": "Tooltip and aria-label for the button that hides the error banner."
   },
 
   "optIntroTitle": {
@@ -45,8 +167,22 @@
     "description": "Heading text in the introduction section of the options page."
   },
   "optIntroDesc": {
-    "message": "La extensión original (¡con más de 1 millón de descargas!) fue eliminada recientemente de la Web Store debido a spyware. Este fork está construido a partir de una base limpia y original de 'Save Image as Type', sin cosas dudosas. ¡También añade soporte para, por ejemplo, GIF, junto con la página de opciones! No se recopilan datos y todo el procesamiento se realiza localmente en el navegador, y el código fuente está disponible en GitHub (ver pie de página).",
-    "description": "Paragraph text in the introduction section of the options page."
+    "message": "La extensión original (¡con más de 1 millón de descargas!) fue $LINK$ de la Web Store debido a malware. Este fork está construido a partir de una base limpia y original de 'Save Image as Type', sin cosas dudosas. ¡También añade soporte para, por ejemplo, GIF, junto con la página de opciones! No se recopilan datos y todo el procesamiento se realiza localmente en el navegador, y el código fuente está disponible en GitHub (ver pie de página).",
+    "description": "Paragraph text in the introduction section of the options page. $LINK$ is replaced by optIntroRemovedLink as a hyperlink.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "eliminada"
+      }
+    }
+  },
+  "optIntroRemovedLink": {
+    "message": "eliminada",
+    "description": "Link text inside optIntroDesc ($LINK$). Links to an article about the removal of the original extension."
+  },
+  "optToggleIntro": {
+    "message": "Mostrar u ocultar",
+    "description": "aria-label for the button that collapses the About the Fork box."
   },
 
   "optResetDefaults": {
@@ -71,6 +207,28 @@
     "description": "Short description beneath the 'Download instantly' toggle explaining what it does."
   },
 
+  "optMenuEverywhere": {
+    "message": "Mostrar \"Guardar como\" en todas partes",
+    "description": "Toggle title and aria-label for the switch that shows the Save as items on the whole page, not only on images."
+  },
+  "optMenuEverywhereDesc": {
+    "message": "Permite guardar imágenes que el navegador normalmente no puede, p. ej. las que están tapadas por otra cosa, como en Instagram. A veces puede guardar otra imagen, o ninguna.",
+    "description": "Short description beneath the 'Show Save as everywhere' toggle."
+  },
+  "optExperimental": {
+    "message": "Experimental",
+    "description": "Badge next to the experimental 'Show Save as everywhere' toggle."
+  },
+
+  "optBmpTransparency": {
+    "message": "Mantener la transparencia en BMP",
+    "description": "Toggle title and aria-label for the switch that keeps the alpha channel in saved BMP files."
+  },
+  "optBmpTransparencyDesc": {
+    "message": "Guarda BMP de 32 bits con canal alfa. Es posible que los programas antiguos no puedan abrirlos; si está desactivado, las zonas transparentes se vuelven blancas.",
+    "description": "Short description beneath the 'Keep transparency in BMP' toggle."
+  },
+
   "optEnableMaxLength": {
     "message": "Limitar la longitud del nombre de archivo",
     "description": "Toggle title and aria-label for the switch that enables filename truncation."
@@ -82,6 +240,10 @@
   "optMaxLengthValue": {
     "message": "Longitud máxima:",
     "description": "Label shown beside the filename max-length slider. Followed by the current numeric value."
+  },
+  "optLengthWarning": {
+    "message": "El prefijo ocupa todo el límite de longitud, así que el nombre original del archivo se cortará por completo.",
+    "description": "Warning under the filename length slider when the prefix leaves no room for the original filename."
   },
 
   "optMaxAnimationSize": {
@@ -103,6 +265,27 @@
   "optTooltipAnimationText": {
     "message": "Convertir animaciones (como WebP a GIF) consume mucha memoria. Este límite evita que los archivos grandes congelen tu navegador. Si no se puede guardar un GIF, intenta aumentar este límite.",
     "description": "Body text of the tooltip bubble shown when hovering the '?' icon next to Max GIF conversion size."
+  },
+
+  "optQuality": {
+    "message": "Calidad JPG / WebP",
+    "description": "Title for the JPG / WebP quality slider."
+  },
+  "optQualityDesc": {
+    "message": "Solo se usa al convertir. Las imágenes que ya están en el formato elegido se guardan sin cambios.",
+    "description": "Short description beneath the quality slider."
+  },
+  "optQualityValue": {
+    "message": "Calidad:",
+    "description": "Label shown beside the quality slider. Followed by the current numeric value."
+  },
+  "optTooltipHelpQuality": {
+    "message": "Ayuda para la calidad JPG / WebP",
+    "description": "aria-label for the '?' help icon next to the JPG / WebP quality setting."
+  },
+  "optTooltipQualityText": {
+    "message": "92 es el valor por defecto del navegador. Por encima de ~90 no se nota la diferencia, pero los archivos crecen mucho (un JPG a 100 ocupa 2,5-3 veces más que a 92). WebP a 100 es sin pérdida y ocupa unas 6 veces más. Con 75-85 el tamaño baja más o menos a la mitad, con un ligero suavizado.",
+    "description": "Tooltip for the JPG / WebP quality slider."
   },
 
   "optNaming": {
@@ -129,6 +312,10 @@
     "message": "ej. foto",
     "description": "Placeholder text shown inside the filename prefix input when it is empty."
   },
+  "optFilenamePrefixTooltipHelp": {
+    "message": "Ayuda para el prefijo del nombre de archivo",
+    "description": "aria-label for the '?' icon next to the Filename prefix field."
+  },
 
   "optSubfolder": {
     "message": "Subcarpeta de descarga",
@@ -150,17 +337,46 @@
     "message": "Ayuda para la configuración de la subcarpeta de descarga",
     "description": "aria-label for the '?' icon next to the sub-folder field."
   },
+  "optSubfolderHint": {
+    "message": "Resultado: $PATH$",
+    "description": "Live preview beneath the sub-folder input. $PATH$ is the resolved path, e.g. ./my-photos/<filename>.ext",
+    "placeholders": {
+      "path": {
+        "content": "$1",
+        "example": "./my-photos/<filename>.ext"
+      }
+    }
+  },
 
   "optSave": {
     "message": "Guardar",
     "description": "Label for the Save button in the options page footer."
   },
+  "optRevert": {
+    "message": "Volver a lo último guardado",
+    "description": "Tooltip and aria-label for the button that undoes unsaved changes."
+  },
   "optSavedSuccess": {
     "message": "Opciones guardadas.",
     "description": "Transient success message shown in the footer status area after settings are saved."
   },
+
+  "optUpdatedOn": {
+    "message": "actualizado el $DATE$",
+    "description": "Shown after the version in the options header. $DATE$ is the date this browser installed or updated the extension.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Oct 29, 2026"
+      }
+    }
+  },
   "optViewGithub": {
-    "message": "Ver este fork en GitHub",
-    "description": "Link text in the options page footer that opens the extension's GitHub repository."
+    "message": "Ver este fork en",
+    "description": "Footer link text, followed by the word \"GitHub\" which is styled as the link."
+  },
+  "optReportIssue": {
+    "message": "Informar de un problema",
+    "description": "Footer link to the project's GitHub issue tracker."
   }
 }

@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "__MSG_extShortName__",
+  "version": "2.3.0",
+  "description": "__MSG_extDescription__",
+  "icons": {
+    "128": "assets/icons/icon-128.png",
+    "48": "assets/icons/icon-48.png",
+    "32": "assets/icons/icon-32.png",
+    "16": "assets/icons/icon-16.png"
+  },
+  "background": {
+    "page": "src/background/background.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/target.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    }
+  ],
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "src/options/options.html"
+  },
+  "default_locale": "en",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "save-image-as-type-v2@s4adam",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["downloads", "contextMenus", "storage"],
+  "host_permissions": ["<all_urls>"]
+}

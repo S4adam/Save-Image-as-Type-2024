@@ -12,3 +12,4 @@ test/
 *.tar.gz
 *.py
 *.log
+tests/
