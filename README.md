@@ -13,7 +13,7 @@ Fork of [src](https://github.com/image4tools/Save-Image-as-Type) (*authored by i
 ## About
 Tired of having saved images as _.webp_ type? **Save Image as Type v2** is an extension for Chrome (and Edge, Brave, Opera & other Chromium-based browsers) and Firefox, which adds an option _"Save as PNG/JPG/WebP/GIF/BMP"_ to the context menu on right-clicking any image. 
 
-The original extension was removed from the Chrome Web Store for [containing spyware](https://www.xda-developers.com/google-featuring-chrome-extension-months-malicious/) (thanks **@Adam Conway** for the detailed write-up!). This fork is the successor that's 100% local, with zero tracking, zero analytics, no external servers and no remote code. All processing happens locally in your browser. The extension is extremely lightweight at roughly 175 KB!
+The original extension was removed from the Chrome Web Store for [containing spyware](https://www.xda-developers.com/google-featuring-chrome-extension-months-malicious/) (thanks **@Adam Conway** for the detailed write-up!). This fork is the successor that's 100% local, with zero tracking, zero analytics, no external servers and no remote code. All processing happens locally in your browser. The extension is extremely lightweight at roughly 70 KB!
 
 <p align="center">
   <img src="assets/context-menu.png" alt="Save-Image-as-Type-Screenshot">
